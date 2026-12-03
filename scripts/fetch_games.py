@@ -1,6 +1,7 @@
 import html
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -13,6 +14,8 @@ from pathlib import Path
 API_URL = "https://opencritic-api.p.rapidapi.com/game"
 API_HOST = "opencritic-api.p.rapidapi.com"
 IMG_BASE_URL = "https://img.opencritic.com/"
+STEAM_SEARCH_URL = "https://store.steampowered.com/api/storesearch/"
+STEAM_DETAILS_URL = "https://store.steampowered.com/api/appdetails"
 
 # --- Configuration ---
 PLATFORMS = "pc"
@@ -22,9 +25,21 @@ LOOKBACK_DAYS = 90           # Upper date bound if release volume slows down
 PAGE_SIZE = 20               # OpenCritic returns 20 games per page
 MAX_PAGES = 3                # 3 pages/day = max 93 req/mo (use 2 for 62 req/mo)
 MAX_FEED_ITEMS = 50          # Rolling RSS window (reader dedupes by GUID)
+MAX_GENRES_IN_TITLE = 2      # Keep titles compact (e.g., "Strategy, RPG")
+
+IGNORED_STEAM_GENRES = {"indie", "early access", "free to play"}
 
 STATE_PATH = Path("state/seen_ids.json")
 FEED_PATH = Path("docs/feed.xml")
+
+
+def fetch_json(url: str, headers: dict[str, str] | None = None) -> dict | list:
+    req_headers = {"User-Agent": "opencritic-rss-bot/1.0"}
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
 
 
 def fetch_page(api_key: str, skip: int) -> list[dict]:
@@ -34,16 +49,73 @@ def fetch_page(api_key: str, skip: int) -> list[dict]:
         "order": "desc",
         "skip": skip,
     })
-    req = urllib.request.Request(
+    return fetch_json(
         f"{API_URL}?{params}",
         headers={
             "X-RapidAPI-Key": api_key,
             "X-RapidAPI-Host": API_HOST,
-            "User-Agent": "opencritic-rss-bot/1.0",
         },
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+
+
+def normalize_title(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", name.lower())
+
+
+def fetch_genres(game: dict) -> list[str]:
+    # 1. Use OpenCritic genres if populated
+    oc_genres = [
+        g["name"]
+        for g in (game.get("Genres") or [])
+        if isinstance(g, dict) and g.get("name")
+    ]
+    if oc_genres:
+        return oc_genres[:MAX_GENRES_IN_TITLE]
+
+    # 2. Fall back to Steam Store API (free, no key, 0 RapidAPI quota)
+    name = game.get("name", "").strip()
+    if not name:
+        return []
+
+    try:
+        search_params = urllib.parse.urlencode({"term": name, "l": "english", "cc": "us"})
+        search_data = fetch_json(f"{STEAM_SEARCH_URL}?{search_params}")
+        items = search_data.get("items") or []
+
+        target = normalize_title(name)
+        app_id = next(
+            (
+                item["id"]
+                for item in items
+                if item.get("type") == "app" and normalize_title(item.get("name", "")) == target
+            ),
+            None,
+        )
+        if not app_id:
+            return []
+
+        detail_params = urllib.parse.urlencode({
+            "appids": app_id,
+            "filters": "genres",
+            "l": "english",
+            "cc": "us",
+        })
+        detail_data = fetch_json(f"{STEAM_DETAILS_URL}?{detail_params}")
+        app_entry = detail_data.get(str(app_id)) or {}
+        if not app_entry.get("success"):
+            return []
+
+        raw_genres = [
+            g["description"]
+            for g in ((app_entry.get("data") or {}).get("genres") or [])
+            if g.get("description")
+        ]
+        specific = [g for g in raw_genres if g.lower() not in IGNORED_STEAM_GENRES]
+        chosen = specific or raw_genres
+        return chosen[:MAX_GENRES_IN_TITLE]
+    except Exception as exc:
+        print(f"Steam genre lookup skipped for '{name}': {exc}")
+        return []
 
 
 def parse_iso_date(value: str | None) -> datetime | None:
@@ -58,7 +130,6 @@ def parse_iso_date(value: str | None) -> datetime | None:
 
 def extract_image_url(game: dict) -> str:
     images = game.get("images") or {}
-    # Prefer wide banner art; fall back to box art if banner is missing
     for kind in ("banner", "box"):
         variant = images.get(kind) or {}
         for size in ("og", "sm"):
@@ -135,6 +206,9 @@ def build_rss(state: dict[str, dict]) -> str:
     for g in items:
         item = ET.SubElement(channel, "item")
         display_score = round(g["score"])
+        genres = g.get("genres") or []
+        genre_suffix = f" ({', '.join(genres)})" if genres else ""
+
         tier = f" ({g['tier']})" if g.get("tier") else ""
         rec = (
             f" | {round(g['percent_recommended'])}% recommend"
@@ -143,7 +217,7 @@ def build_rss(state: dict[str, dict]) -> str:
         )
         reviews = f" | {g['num_reviews']} reviews" if g.get("num_reviews") else ""
 
-        ET.SubElement(item, "title").text = f"[{display_score}] {g['name']}"
+        ET.SubElement(item, "title").text = f"[{display_score}] {g['name']}{genre_suffix}"
         ET.SubElement(item, "link").text = g["url"]
 
         guid = ET.SubElement(item, "guid", isPermaLink="false")
@@ -207,12 +281,14 @@ def main() -> None:
             "percent_recommended": g.get("percentRecommended"),
             "num_reviews": g.get("numReviews", 0),
             "tier": g.get("tier", ""),
+            "genres": fetch_genres(g),
             "release_date": release_dt.strftime("%Y-%m-%d") if release_dt else "Unknown",
             "url": g.get("url") or f"https://opencritic.com/game/{gid}",
             "image": extract_image_url(g),
             "discovered_at": now_iso,
         }
         new_count += 1
+        time.sleep(0.25)
 
     print(f"Scanned qualifying games: {len(qualifying)} | Net-new: {new_count}")
 
