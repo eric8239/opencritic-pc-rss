@@ -33,13 +33,27 @@ STATE_PATH = Path("state/seen_ids.json")
 FEED_PATH = Path("docs/feed.xml")
 
 
-def fetch_json(url: str, headers: dict[str, str] | None = None) -> dict | list:
+def fetch_json(url: str, headers: dict[str, str] | None = None, retries: int = 1) -> dict | list:
     req_headers = {"User-Agent": "opencritic-rss-bot/1.0"}
     if headers:
         req_headers.update(headers)
     req = urllib.request.Request(url, headers=req_headers)
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            # Never retry 4xx errors (including 429 quota limits)
+            if exc.code < 500 or attempt == retries:
+                raise
+            print(f"HTTP {exc.code}; retrying in 5s...")
+            time.sleep(5)
+        except (TimeoutError, urllib.error.URLError) as exc:
+            if attempt == retries:
+                raise
+            print(f"Transient error ({exc}); retrying in 5s...")
+            time.sleep(5)
 
 
 def fetch_page(api_key: str, skip: int) -> list[dict]:
