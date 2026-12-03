@@ -575,6 +575,22 @@
     "tier": "Strong",
     "url": "https://opencritic.com/game/21614/curse-of-resthaven"
   },
+  "21639": {
+    "discovered_at": "2026-12-03T16:48:37.805192+00:00",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "id": "21639",
+    "image": "https://img.opencritic.com/game/21639/o/PQ062StE.jpg",
+    "name": "Aeterna Lucis",
+    "num_reviews": 26,
+    "percent_recommended": 84.61538461538461,
+    "release_date": "2026-12-03",
+    "score": 81.4,
+    "tier": "Strong",
+    "url": "https://opencritic.com/game/21639/aeterna-lucis"
+  },
   "21655": {
     "discovered_at": "2026-11-23T20:21:07.178718+00:00",
     "id": "21655",
@@ -634,5 +650,36 @@
     "seeded": false,
     "tier": "Strong",
     "url": "https://opencritic.com/game/21702/tanuki-pons-summer"
+  },
+  "21831": {
+    "discovered_at": "2026-12-03T16:48:37.805192+00:00",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "id": "21831",
+    "image": "https://img.opencritic.com/game/21831/o/2ePHuBM2.jpg",
+    "name": "Thief: The Dark Project Remastered",
+    "num_reviews": 17,
+    "percent_recommended": 64.70588235294117,
+    "release_date": "2026-12-03",
+    "score": 80.0,
+    "tier": "Strong",
+    "url": "https://opencritic.com/game/21831/thief-the-dark-project-remastered"
+  },
+  "21835": {
+    "discovered_at": "2026-12-03T16:48:37.805192+00:00",
+    "genres": [
+      "Action"
+    ],
+    "id": "21835",
+    "image": "https://img.opencritic.com/game/21835/o/5KFOHNlj.jpg",
+    "name": "Cronos: Lazarus",
+    "num_reviews": 9,
+    "percent_recommended": 100,
+    "release_date": "2026-12-03",
+    "score": 81.0,
+    "tier": "Strong",
+    "url": "https://opencritic.com/game/21835/cronos-lazarus"
   }
 }
