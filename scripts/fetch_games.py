@@ -33,7 +33,7 @@ STATE_PATH = Path("state/seen_ids.json")
 FEED_PATH = Path("docs/feed.xml")
 
 
-def fetch_json(url: str, headers: dict[str, str] | None = None, retries: int = 1) -> dict | list:
+def fetch_json(url: str, headers: dict[str, str] | None = None, retries: int = 0) -> dict | list:
     req_headers = {"User-Agent": "opencritic-rss-bot/1.0"}
     if headers:
         req_headers.update(headers)
