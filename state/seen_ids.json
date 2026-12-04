@@ -119,6 +119,38 @@
     "tier": "Strong",
     "url": "https://opencritic.com/game/20766/control-resonant"
   },
+  "20773": {
+    "discovered_at": "2026-12-04T22:02:11.058111+00:00",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "id": "20773",
+    "image": "https://img.opencritic.com/game/20773/o/o1aTkvBE.jpg",
+    "name": "Rayman Legends Retold",
+    "num_reviews": 96,
+    "percent_recommended": 89.47368421052632,
+    "release_date": "2026-12-03",
+    "score": 85.2,
+    "tier": "Mighty",
+    "url": "https://opencritic.com/game/20773/rayman-legends-retold"
+  },
+  "20785": {
+    "discovered_at": "2026-12-04T22:02:11.058111+00:00",
+    "genres": [
+      "Action",
+      "Strategy"
+    ],
+    "id": "20785",
+    "image": "https://img.opencritic.com/game/20785/o/NA7jqmU9.jpg",
+    "name": "Warhammer 40,000: Dawn of War IV",
+    "num_reviews": 42,
+    "percent_recommended": 88.09523809523809,
+    "release_date": "2026-12-03",
+    "score": 84.8,
+    "tier": "Mighty",
+    "url": "https://opencritic.com/game/20785/warhammer-40-000-dawn-of-war-iv"
+  },
   "20786": {
     "discovered_at": "2026-11-23T20:21:07.178718+00:00",
     "id": "20786",
@@ -479,6 +511,21 @@
     "tier": "Mighty",
     "url": "https://opencritic.com/game/21501/order-of-the-sinking-star"
   },
+  "21508": {
+    "discovered_at": "2026-12-04T22:02:11.058111+00:00",
+    "genres": [
+      "Adventure"
+    ],
+    "id": "21508",
+    "image": "https://img.opencritic.com/game/21508/o/Gw6hJP9D.jpg",
+    "name": "Am I Nima",
+    "num_reviews": 6,
+    "percent_recommended": 100,
+    "release_date": "2026-11-27",
+    "score": 90.0,
+    "tier": "Mighty",
+    "url": "https://opencritic.com/game/21508/am-i-nima"
+  },
   "21510": {
     "discovered_at": "2026-11-23T20:21:07.178718+00:00",
     "id": "21510",
@@ -651,6 +698,37 @@
     "tier": "Strong",
     "url": "https://opencritic.com/game/21702/tanuki-pons-summer"
   },
+  "21779": {
+    "discovered_at": "2026-12-04T22:02:11.058111+00:00",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "id": "21779",
+    "image": "https://img.opencritic.com/game/21779/o/7vAZGGPp.jpg",
+    "name": "Volvy's Adventure: Reslimed",
+    "num_reviews": 5,
+    "percent_recommended": 100,
+    "release_date": "2026-11-19",
+    "score": 83.3,
+    "tier": "Strong",
+    "url": "https://opencritic.com/game/21779/volvys-adventure-reslimed"
+  },
+  "21808": {
+    "discovered_at": "2026-12-04T22:02:11.058111+00:00",
+    "genres": [
+      "Action"
+    ],
+    "id": "21808",
+    "image": "https://img.opencritic.com/game/21808/o/kHvJpG8J.jpg",
+    "name": "Appulse",
+    "num_reviews": 5,
+    "percent_recommended": 100,
+    "release_date": "2026-11-26",
+    "score": 86.7,
+    "tier": "Mighty",
+    "url": "https://opencritic.com/game/21808/appulse"
+  },
   "21831": {
     "discovered_at": "2026-12-03T16:48:37.805192+00:00",
     "genres": [
@@ -681,5 +759,18 @@
     "score": 81.0,
     "tier": "Strong",
     "url": "https://opencritic.com/game/21835/cronos-lazarus"
+  },
+  "21847": {
+    "discovered_at": "2026-12-04T22:02:11.058111+00:00",
+    "genres": [],
+    "id": "21847",
+    "image": "",
+    "name": "Petit Planet",
+    "num_reviews": 4,
+    "percent_recommended": -1,
+    "release_date": "2026-12-01",
+    "score": 80.0,
+    "tier": "Strong",
+    "url": "https://opencritic.com/game/21847/petit-planet"
   }
 }
