@@ -760,6 +760,22 @@
     "tier": "Strong",
     "url": "https://opencritic.com/game/21835/cronos-lazarus"
   },
+  "21843": {
+    "discovered_at": "2026-12-05T21:56:05.471768+00:00",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "id": "21843",
+    "image": "https://img.opencritic.com/game/21843/o/qIvs99dP.jpg",
+    "name": "Waltz and Jam",
+    "num_reviews": 8,
+    "percent_recommended": 100,
+    "release_date": "2026-12-03",
+    "score": 86.7,
+    "tier": "Mighty",
+    "url": "https://opencritic.com/game/21843/waltz-and-jam"
+  },
   "21847": {
     "discovered_at": "2026-12-04T22:02:11.058111+00:00",
     "genres": [],

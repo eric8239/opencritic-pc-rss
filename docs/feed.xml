@@ -4,7 +4,15 @@
     <title>OpenCritic PC Releases (80+)</title>
     <link>https://opencritic.com/browse/pc/last90</link>
     <description>Recent PC releases scoring 80+ on OpenCritic.</description>
-    <lastBuildDate>Fri, 04 Dec 2026 22:02:14 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 21:56:06 +0000</lastBuildDate>
+    <item>
+      <title>[87] Waltz and Jam (Action, Adventure)</title>
+      <link>https://opencritic.com/game/21843/waltz-and-jam</link>
+      <guid isPermaLink="false">opencritic-21843</guid>
+      <pubDate>Sat, 05 Dec 2026 21:56:05 +0000</pubDate>
+      <media:content url="https://img.opencritic.com/game/21843/o/qIvs99dP.jpg" medium="image" />
+      <description>&lt;p&gt;&lt;img src="https://img.opencritic.com/game/21843/o/qIvs99dP.jpg" alt="Waltz and Jam" /&gt;&lt;/p&gt;&lt;p&gt;Top Critic Score: 87 (Mighty) | 100% recommend | 8 reviews. Release Date: 2026-12-03.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>[85] Rayman Legends Retold (Action, Adventure)</title>
       <link>https://opencritic.com/game/20773/rayman-legends-retold</link>
@@ -22,19 +30,20 @@
       <description>&lt;p&gt;&lt;img src="https://img.opencritic.com/game/20785/o/NA7jqmU9.jpg" alt="Warhammer 40,000: Dawn of War IV" /&gt;&lt;/p&gt;&lt;p&gt;Top Critic Score: 85 (Mighty) | 88% recommend | 42 reviews. Release Date: 2026-12-03.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>[80] Petit Planet</title>
-      <link>https://opencritic.com/game/21847/petit-planet</link>
-      <guid isPermaLink="false">opencritic-21847</guid>
-      <pubDate>Fri, 04 Dec 2026 22:02:11 +0000</pubDate>
-      <description>&lt;p&gt;Top Critic Score: 80 (Strong) | 4 reviews. Release Date: 2026-12-01.&lt;/p&gt;</description>
-    </item>
-    <item>
       <title>[90] Am I Nima (Adventure)</title>
       <link>https://opencritic.com/game/21508/am-i-nima</link>
       <guid isPermaLink="false">opencritic-21508</guid>
       <pubDate>Fri, 04 Dec 2026 22:02:11 +0000</pubDate>
       <media:content url="https://img.opencritic.com/game/21508/o/Gw6hJP9D.jpg" medium="image" />
       <description>&lt;p&gt;&lt;img src="https://img.opencritic.com/game/21508/o/Gw6hJP9D.jpg" alt="Am I Nima" /&gt;&lt;/p&gt;&lt;p&gt;Top Critic Score: 90 (Mighty) | 100% recommend | 6 reviews. Release Date: 2026-11-27.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>[83] Volvy's Adventure: Reslimed (Action, Adventure)</title>
+      <link>https://opencritic.com/game/21779/volvys-adventure-reslimed</link>
+      <guid isPermaLink="false">opencritic-21779</guid>
+      <pubDate>Fri, 04 Dec 2026 22:02:11 +0000</pubDate>
+      <media:content url="https://img.opencritic.com/game/21779/o/7vAZGGPp.jpg" medium="image" />
+      <description>&lt;p&gt;&lt;img src="https://img.opencritic.com/game/21779/o/7vAZGGPp.jpg" alt="Volvy&amp;#x27;s Adventure: Reslimed" /&gt;&lt;/p&gt;&lt;p&gt;Top Critic Score: 83 (Strong) | 100% recommend | 5 reviews. Release Date: 2026-11-19.&lt;/p&gt;</description>
     </item>
     <item>
       <title>[87] Appulse (Action)</title>
@@ -45,12 +54,11 @@
       <description>&lt;p&gt;&lt;img src="https://img.opencritic.com/game/21808/o/kHvJpG8J.jpg" alt="Appulse" /&gt;&lt;/p&gt;&lt;p&gt;Top Critic Score: 87 (Mighty) | 100% recommend | 5 reviews. Release Date: 2026-11-26.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>[83] Volvy's Adventure: Reslimed (Action, Adventure)</title>
-      <link>https://opencritic.com/game/21779/volvys-adventure-reslimed</link>
-      <guid isPermaLink="false">opencritic-21779</guid>
+      <title>[80] Petit Planet</title>
+      <link>https://opencritic.com/game/21847/petit-planet</link>
+      <guid isPermaLink="false">opencritic-21847</guid>
       <pubDate>Fri, 04 Dec 2026 22:02:11 +0000</pubDate>
-      <media:content url="https://img.opencritic.com/game/21779/o/7vAZGGPp.jpg" medium="image" />
-      <description>&lt;p&gt;&lt;img src="https://img.opencritic.com/game/21779/o/7vAZGGPp.jpg" alt="Volvy&amp;#x27;s Adventure: Reslimed" /&gt;&lt;/p&gt;&lt;p&gt;Top Critic Score: 83 (Strong) | 100% recommend | 5 reviews. Release Date: 2026-11-19.&lt;/p&gt;</description>
+      <description>&lt;p&gt;Top Critic Score: 80 (Strong) | 4 reviews. Release Date: 2026-12-01.&lt;/p&gt;</description>
     </item>
     <item>
       <title>[81] Aeterna Lucis (Action, Adventure)</title>
@@ -355,13 +363,6 @@
       <guid isPermaLink="false">opencritic-21501</guid>
       <pubDate>Mon, 23 Nov 2026 20:21:07 +0000</pubDate>
       <description>&lt;p&gt;Top Critic Score: 85 (Mighty) | 90% recommend | 52 reviews. Release Date: 2026-10-08.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>[83] Echo Weaver</title>
-      <link>https://opencritic.com/game/21510/echo-weaver</link>
-      <guid isPermaLink="false">opencritic-21510</guid>
-      <pubDate>Mon, 23 Nov 2026 20:21:07 +0000</pubDate>
-      <description>&lt;p&gt;Top Critic Score: 83 (Strong) | 89% recommend | 10 reviews. Release Date: 2026-10-08.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
